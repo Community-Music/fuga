@@ -76,6 +76,19 @@ class FUGAProduct(FUGAEntity):
             f"/products/{self.product_id}/territories", data=territories
         )
 
+    # ---- contributors: the people credited on the release as a whole, ----
+    # ---- one entry per person, {person_id, roles, instruments}        ----
+    @requires_id
+    def fetch_contributors(self) -> FugaResponse:
+        return self.client.get(f"/products/{self.product_id}/contributors")
+
+    @requires_id
+    def replace_contributors(self, contributors: list[dict[str, Any]]) -> FugaResponse:
+        """Replaces the whole list; anyone left out is removed, so [] clears it."""
+        return self.client.put(
+            f"/products/{self.product_id}/contributors", data=contributors
+        )
+
     # ---- tracks / assets on a product ----
     @requires_id
     def fetch_assets(self) -> FugaResponse:
